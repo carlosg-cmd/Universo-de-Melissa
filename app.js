@@ -354,36 +354,32 @@
                 dayCounterEl.innerHTML = `<span class="day-badge">${dayName.charAt(0).toUpperCase() + dayName.slice(1)}, ${dayNum} de ${monthName} ${seasonEmoji}</span>`;
             }
 
-            // Get today's content - use romantic message instead of recovery
+            // ===== ROMANTIC MESSAGE (always use romantic fallbacks, never recovery quotes) =====
+            const romanticFallbacks = [
+                'Pensé en ti al despertar hoy 💫',
+                'Este universo gira alrededor de ti 🌌',
+                'Cada día contigo es mi favorito ❤️',
+                'Te extraño, te amo, te pienso 💕',
+                'El mejor día es cuando estás tú ✨',
+                'Tú eres mi lugar favorito en el mundo 🌍',
+                'Hoy y siempre, eres la indicada 💫'
+            ];
+
+            // For new days (34+) prefer their romantic message if it doesn't mention recovery
             if (typeof DailyContent !== 'undefined') {
                 const today = DailyContent.getDay(dayNumber);
-                if (today && today.recoveryQuote) {
-                    msgEl.textContent = today.recoveryQuote;
+                const recoveryWords = ['recuperación', 'operación', 'Día 3', 'Día 2', 'Día 1', 'feria', '100%', 'bienvenida de vuelta'];
+                const quote = today && today.recoveryQuote ? today.recoveryQuote : '';
+                const isRecoveryMsg = recoveryWords.some(w => quote.toLowerCase().includes(w.toLowerCase()));
+                if (quote && !isRecoveryMsg) {
+                    msgEl.textContent = quote;
                 } else {
-                    // Romantic fallback messages (rotated by day of week)
-                    const romanticFallbacks = [
-                        'Pensé en ti al despertar hoy 💫',
-                        'Este universo gira alrededor de ti 🌌',
-                        'Cada día contigo es mi favorito ❤️',
-                        'Te extraño, te amo, te pienso 💕',
-                        'El mejor día es cuando estás tú ✨',
-                        'Tú eres mi lugar favorito en el mundo 🌍',
-                        'Hoy y siempre, eres la indicada 💫'
-                    ];
                     msgEl.textContent = romanticFallbacks[now.getDay()];
                 }
             } else {
-                const romanticFallbacks = [
-                    'Pensé en ti al despertar hoy 💫',
-                    'Este universo gira alrededor de ti 🌌',
-                    'Cada día contigo es mi favorito ❤️',
-                    'Te extraño, te amo, te pienso 💕',
-                    'El mejor día es cuando estás tú ✨',
-                    'Tú eres mi lugar favorito en el mundo 🌍',
-                    'Hoy y siempre, eres la indicada 💫'
-                ];
                 msgEl.textContent = romanticFallbacks[now.getDay()];
             }
+
         }
 
         // ====== MUSIC SYSTEM ======
@@ -1022,14 +1018,34 @@
 
         if (today) {
             emojiEl.textContent = today.emoji || '🎁';
-            titleEl.textContent = today.title || `Sorpresa del Día ${dayNumber}`;
+            // Strip "Día X - " prefix from title if present
+            let displayTitle = today.title || `Sorpresa del Día`;
+            displayTitle = displayTitle.replace(/^Día\s*\d+\s*[-–—]\s*/i, '');
+            titleEl.textContent = displayTitle;
             funEl.textContent = today.funPhrase || '¡Hoy es un día especial! 💕';
-            recoveryEl.textContent = today.recoveryQuote || 'Cada día más fuerte 💪';
+            // Filter out recovery-themed quotes
+            const recoveryWords = ['recuperación', 'operación', 'recuperada', 'feria', '100%', 'bienvenida de vuelta', 'más fuerte'];
+            const quote = today.recoveryQuote || '';
+            const isRecoveryMsg = recoveryWords.some(w => quote.toLowerCase().includes(w.toLowerCase()));
+            if (quote && !isRecoveryMsg) {
+                recoveryEl.textContent = quote;
+            } else {
+                const romanticQuotes = [
+                    'Eres lo más bonito de mi vida 💖',
+                    'Contigo todo es mejor ✨',
+                    'Mi persona favorita en el mundo 🌍',
+                    'Te amo más de lo que las palabras pueden decir 💕',
+                    'Cada día contigo es un regalo 🎁',
+                    'Eres mi sueño hecho realidad 🌙',
+                    'Gracias por existir, mi amor 💫'
+                ];
+                recoveryEl.textContent = romanticQuotes[new Date().getDay()];
+            }
         } else {
             emojiEl.textContent = '🎁';
             titleEl.textContent = 'Sorpresa del Día';
             funEl.textContent = '¡Hoy es un día especial! 💕';
-            recoveryEl.textContent = 'Cada día más fuerte 💪';
+            recoveryEl.textContent = 'Eres lo más bonito de mi vida 💖';
         }
 
         openModal('surprise-modal');

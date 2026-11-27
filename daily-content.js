@@ -948,12 +948,12 @@ const DailyContent = (function() {
         },
         {
             day: 32,
-            title: "Día 32 - ¡La Feria del Amor! 🎪",
+            title: "¡La Feria del Amor! 🎪",
             emoji: "🎪",
             song: "musica/cancion55.mp3",
             letter: "¡Mi amor, mi reina hermosa!\n\nHace un tiempo te había avisado que íbamos a tomar un pequeño receso en nuestro universo, ¿te acuerdas? Ese descanso que no habíamos tenido desde que empezamos este camino. Pues bien, hoy volvemos, y lo hacemos con una metodología diferente.\n\nMe alegra tanto ver que para esta fecha tu recuperación ha avanzado bastante bien y sin interrupciones. Cada día te veo más fuerte, más tú, más cerca de estar completamente recuperada. Eso merece una celebración distinta.\n\nPor eso hoy no te dejo una carta con un solo juego, sino una feria completa: aquí están todos los juegos que has jugado hasta ahora, reunidos en un solo lugar, para que juegues el que quieras, las veces que quieras. Porque al final, como dice la canción, el plan perfecto nunca fue un lugar ni una actividad específica, siempre fuiste tú, estar contigo, sin necesitar nada más que eso.\n\nBienvenida de vuelta a nuestro universo, mi amor. Que sigan muchos días más como estos.\n\nTe amo infinito, mi cómplice de vida. 💖",
             funPhrase: "El plan perfecto nunca fue un lugar, siempre fuiste tú 🎪💕",
-            recoveryQuote: "Día 32: tu recuperación avanza increíble, ¡bienvenida de vuelta a la feria!",
+            // No recoveryQuote needed; romantic message displayed via letter.
             games: [
                       {
                                 "name": "Juego de Memoria 🧠",
