@@ -1,5 +1,5 @@
 // ===================================================================
-//  UNIVERSO MELISSA - 30 Days of Content
+//  UNIVERSO MELISSA - 60 Days of Love
 //  Database of messages, game assignments, and configurations
 // ===================================================================
 
@@ -13,7 +13,7 @@ const DailyContent = (function() {
     // we freeze at Día 31 through the pause, then resume the sequence at
     // Día 32 starting from SEGMENT2_START_DATE (today), so it feels continuous.
     const SEGMENT1_LAST_DAY = 31;
-    const SEGMENT2_START_DATE = '2026-08-18'; // YYYY-MM-DD - the day we resume
+    const SEGMENT2_START_DATE = '2026-11-27'; // YYYY-MM-DD - the day we resume (Phase 2: pure love)
     const SEGMENT2_START_DAY = 32;
 
     // Helper to calculate current day
@@ -1944,10 +1944,434 @@ const DailyContent = (function() {
             song: "musica/cancion33.mp3",
             letter: "¡Hola, cómo estás mi bella rosa! Cada día luces más hermosa.\n\nHay tantas cosas que quiero decirte, mi amor, pero empiezo por esta: siento que floto cuando te veo sonreír. Eres tan original, tan especial, que a veces pienso que Dios pensaba en mí cuando te hizo a ti.\n\nGracias por aguantarme con mis manías, por quererme cada día un poquito más de lo que ya me querías, por felicitarme cuando hago las cosas bien y corregirme cuando las hago mal. Yo te amo, y hoy te traigo esta pequeña serenata de amor.\n\nHoy te dejo un juego distinto: un laberinto que tienes que recorrer guiando un corazón desde la entrada hasta la salida, contra el reloj. A ver en cuánto tiempo logras llegar.\n\nTe amo infinito, mi bella rosa, mi cómplice de vida. 💖",
             funPhrase: "Hoy le traigo a mi estrella, serenata de amor 🌹💕",
-            recoveryQuote: "Día 33: cada día luces más hermosa, mi amor.",
+            recoveryQuote: "Cada día que pasa, más hermosa te veo 🌹",
             gameType: 'lovemaze',
             gameConfig: {
                 gridSize: 8
+            }
+        },
+        {
+            day: 34,
+            title: "El día que todo cambió 💫",
+            emoji: "💫",
+            song: "musica/cancion34.mp3",
+            letter: "Mi amor,\n\nHay un día que siempre voy a recordar: el día en que te vi y supe, con una certeza que nunca antes había sentido, que tú eras diferente. No sé si fue tu risa, o la forma en que me miraste, o simplemente la magia que desprendes sin darte cuenta.\n\nEse día cambió todo para mí. Desde entonces, el mundo tiene más color, los días tienen más sentido y yo tengo una razón más poderosa para ser mejor persona cada día.\n\nGracias por existir, mi amor. Gracias por cruzarte en mi camino.\n\nTe amo infinitamente. Carlos 💕",
+            funPhrase: "Desde ese día, todo tiene más sentido ✨",
+            recoveryQuote: "Contigo, cada día es el mejor día 💕",
+            gameType: 'memory',
+            gameConfig: {
+                pairs: 8,
+                photos: [
+                    'fotos/foto_1.jpeg', 'fotos/foto_2.jpeg', 'fotos/foto_3.jpeg',
+                    'fotos/foto_4.jpeg', 'fotos/foto_5.jpeg', 'fotos/foto_6.jpeg',
+                    'fotos/foto_7.jpeg', 'fotos/foto_8.jpeg'
+                ],
+                emojiFallback: ['💕','💗','💖','💝','💘','💞','🌹','⭐','🦋','🌙','💫','✨']
+            }
+        },
+        {
+            day: 35,
+            title: "Mis partes favoritas de ti 🌸",
+            emoji: "🌸",
+            song: "musica/cancion35.mp3",
+            letter: "Mi vida,\n\nHoy quiero contarte mis partes favoritas de ti. No de tu cuerpo (aunque eres preciosa 😍), sino de ti como persona:\n\nMe encanta **cómo ríes** cuando algo te parece muy gracioso, sin poder controlarte. Es la risa más bonita del mundo.\n\nMe encanta **tu forma de querer** — cuando decides amar, lo haces con todo, sin medias tintas.\n\nMe encanta **tu fuerza**, esa determinación que tienes para enfrentar las cosas difíciles.\n\nMe encanta **tu ternura**, esos momentos en que eres suavecita y me dejas ver tu lado más íntimo.\n\nSon solo cuatro de las mil razones por las que te amo. 💕\n\nTuyo siempre, Carlos",
+            funPhrase: "Tu risa es mi canción favorita 🎵",
+            recoveryQuote: "Eres perfecta tal y como eres 🌸",
+            gameType: 'trivia',
+            gameConfig: {
+                questions: [
+                    { q: '¿Cuál es mi canción favorita de Morat?', options: ['Cuando el amor se va', 'No me llames', 'Yo contigo tú conmigo', 'Cómo te atreves'], correct: 2, explanation: 'Yo contigo tú conmigo.' },
+                    { q: '¿En qué ciudad vivo yo?', options: ['Montería', 'Medellín', 'Bogotá', 'Cali'], correct: 0, explanation: '¡En Montería!' },
+                    { q: '¿Cuál es nuestro helado favorito?', options: ['Chocolate', 'Vainilla', 'Fresa', 'Mango'], correct: 2, explanation: 'De fresa, ¡obvio!' },
+                    { q: '¿Qué película me gusta más de las que hemos visto juntos?', options: ['Fórmula 1', 'Michael Jackson', 'El diablo viste la moda 2', 'El teléfono negro 2'], correct: 0, explanation: 'Fórmula 1 me encantó.' },
+                    { q: '¿Cómo me llamo yo?', options: ['Carlos Andrés', 'Carlos Eduardo', 'Carlos Alberto', 'Carlos Mario'], correct: 0, explanation: 'Carlos Andrés, tu Carlos.' },
+                    { q: '¿Cuál es mi deporte favorito?', options: ['Béisbol', 'Fútbol', 'Baloncesto', 'Tenis'], correct: 1, explanation: 'El fútbol, siempre.' },
+                    { q: '¿Qué equipo de fútbol me gusta?', options: ['Millonarios', 'América', 'Atlético Nacional', 'Junior'], correct: 2, explanation: 'Atlético Nacional.' },
+                    { q: '¿En qué mes es mi cumpleaños?', options: ['Enero', 'Marzo', 'Agosto', 'Noviembre'], correct: 3, explanation: 'Noviembre.' }
+                ]
+            }
+        },
+        {
+            day: 36,
+            title: "Lo que sueño para nosotros 🌟",
+            emoji: "🌟",
+            song: "musica/cancion36.mp3",
+            letter: "Mi amor,\n\nA veces me pongo a imaginar nuestro futuro y me lleno de una alegría que no cabe en el pecho.\n\nMe imagino despertándome contigo cada mañana, con el cabello revuelto y los ojos aún cerrados. Me imagino preparándonos desayuno juntos — tú quejándote de que hace frío y yo buscando la forma de hacerte reír antes de que abras los ojos del todo.\n\nMe imagino viajes. Muchos viajes. Caminando juntos por ciudades que todavía no conocemos, tomando fotos ridículas y comiendo lo que sea que encontremos por ahí.\n\nMe imagino una vida ordinaria pero extraordinaria, simplemente porque estás tú en ella.\n\nEso es todo lo que quiero. Una vida contigo. 💫\n\nTe amo, Carlos",
+            funPhrase: "El futuro contigo es lo que más me emociona 🌟",
+            recoveryQuote: "Nuestros mejores momentos aún están por venir 💫",
+            gameType: 'hangman',
+            gameConfig: {
+                phrases: [
+                    'TE AMO INFINITAMENTE',
+                    'ERES MI PERSONA FAVORITA',
+                    'CONTIGO TODO ES MEJOR',
+                    'MI UNIVERSO TIENE TU NOMBRE',
+                    'QUIERO ENVEJECER CONTIGO',
+                    'ERES MI SUEÑO HECHO REALIDAD',
+                    'CADA DIA TE AMO MAS',
+                    'TU RISA ES MI MELODIA FAVORITA',
+                    'OCTUBRE DIECINUEVE'
+                ]
+            }
+        },
+        {
+            day: 37,
+            title: "Lo que más extraño de ti 🌙",
+            emoji: "🌙",
+            song: "musica/cancion37.mp3",
+            letter: "Amor,\n\nHoy quiero ser honesto contigo sobre lo que más extraño cuando no estás:\n\nExtraño tu presencia. Esa sensación de tenerte cerca, de saber que estás ahí.\n\nExtraño tus abrazos — esa forma en que te acomodas y es como si el mundo dejara de existir por un momento.\n\nExtraño nuestras conversaciones de madrugada, cuando ya deberíamos estar durmiendo pero seguimos hablando porque ninguno quiere cortar la llamada.\n\nExtraño verte comer y fingir que no te estoy mirando.\n\nExtraño absolutamente todo de ti. Y eso me dice que lo que siento es real, profundo y bonito.\n\nPronto. 💕\nCarlos",
+            funPhrase: "Incluso tu forma de comer me parece adorable 😍",
+            recoveryQuote: "La distancia solo hace más fuerte lo que sentimos 💕",
+            gameType: 'wordsearch',
+            gameConfig: {
+                words: [
+                    'amor', 'besos', 'abrazos', 'caricias', 'risas', 'miradas',
+                    'suspiros', 'recuerdos', 'promesas', 'cariño', 'ternura',
+                    'magia', 'destino', 'juntos', 'siempre', 'infinito',
+                    'corazon', 'sonrisas', 'alegria', 'felicidad', 'Melissa',
+                    'Carlos', 'octubre', 'navidad', 'viajes', 'helado'
+                ],
+                gridSize: 14
+            }
+        },
+        {
+            day: 38,
+            title: "Nuestros lugares favoritos 🏞️",
+            emoji: "🏞️",
+            song: "musica/cancion38.mp3",
+            letter: "Mi amor,\n\nCada lugar que hemos visitado juntos tiene ahora una magia especial para mí. No porque los lugares sean mágicos en sí mismos, sino porque estuviste tú ahí.\n\nSantelmo siempre va a recordarme aquella tarde contigo. Medellín me recuerda lo bien que nos reímos. El mar me recuerda la sensación de estar completamente feliz.\n\nIncluso los lugares de siempre, los de todos los días, tienen algo diferente cuando estás tú cerca. Un café se convierte en nuestra mesa favorita. Un parque se convierte en nuestro parque.\n\nQuiero seguir llenando el mapa de lugares que sean 'nuestros'. ¿Me acompañas?\n\nTe amo, Carlos 🌍",
+            funPhrase: "Contigo, hasta la tienda de la esquina es un lugar especial 😊",
+            recoveryQuote: "Cada lugar que visitamos juntos es un capítulo de nuestra historia 🗺️",
+            gameType: 'puzzle',
+            gameConfig: {
+                images: [
+                    'fotos/foto (7).jpeg', 'fotos/foto (31).jpeg', 'fotos/foto (49).jpeg',
+                    'fotos/foto (76).jpeg', 'fotos/foto (129).jpeg', 'fotos/foto (130).jpeg',
+                    'fotos/foto (131).jpeg', 'fotos/foto (132).jpeg', 'fotos/foto (27).jpeg',
+                    'fotos/foto (162).jpeg', 'fotos/foto (72).jpeg', 'fotos/foto (2).jpeg',
+                    'fotos/foto (143).jpeg', 'fotos/foto (61).jpeg', 'fotos/foto (145).jpeg'
+                ],
+                gridSize: 3,
+                fallbackEmoji: '🏞️'
+            }
+        },
+        {
+            day: 39,
+            title: "Por qué te elegí a ti 💝",
+            emoji: "💝",
+            song: "musica/cancion39.mp3",
+            letter: "Amor mío,\n\nAlguien me preguntó una vez '¿por qué ella?' y me di cuenta de que la respuesta es sencilla y compleja al mismo tiempo.\n\nTe elegí porque eres auténtica. No finges, no aparentas, eres tú y ya con eso me sobra.\n\nTe elegí porque me haces mejor. Contigo quiero ser más paciente, más detallista, más atento.\n\nTe elegí porque tu compañía es mi lugar favorito en el mundo.\n\nTe elegí porque cuando te miro, todo lo demás desaparece y solo existes tú.\n\nY te sigo eligiendo cada día, con más certeza que el día anterior.\n\nSiempre tuyo, Carlos 💝",
+            funPhrase: "Te elijo hoy, mañana y siempre 💝",
+            recoveryQuote: "Elegirte es la mejor decisión que he tomado 💕",
+            gameType: 'catchhearts',
+            gameConfig: { duration: 45, heartSpeed: 2 }
+        },
+        {
+            day: 40,
+            title: "Cuarenta razones para amarte 💕",
+            emoji: "💕",
+            song: "musica/cancion40.mp3",
+            letter: "Mi amor,\n\nHoy quiero darte 40 razones para amarte (una por cada día especial):\n\n1. Tu sonrisa 2. Tu risa 3. Tu ternura 4. Tu fuerza 5. Tu honestidad 6. Tu lealtad 7. Cómo me escuchas 8. Cómo me cuidas 9. Tu forma de querer 10. Tu energía 11. Tu pasión por lo que amas 12. Cómo te emocionas 13. Tu curiosidad 14. Tus ojitos 15. Tu cabello 16. Cómo hueles 17. Tu voz 18. Cuando te ríes sin poder parar 19. Tu carácter 20. Tu sensibilidad 21. Que eres real 22. Que eres única 23. Que me elegiste a mí 24. Que confías en mí 25. Que me dices la verdad 26. Que me haces crecer 27. Que eres mi cómplice 28. Que eres mi amiga 29. Que eres mi amor 30. Que me completas 31. Nuestros viajes 32. Nuestras noches hablando 33. Nuestras risas 34. Nuestros planes 35. Nuestros sueños 36. Nuestros momentos 37. El futuro que veo contigo 38. La persona que me inspiras a ser 39. El hogar que eres para mí 40. Simplemente tú.\n\nTe amo, Carlos 💕",
+            funPhrase: "40 razones y me quedaron cortas 💫",
+            recoveryQuote: "Cada razón para amarte es infinita 💕",
+            gameType: 'simonsays',
+            gameConfig: { rounds: 10 }
+        },
+        {
+            day: 41,
+            title: "Una carta para el futuro 📜",
+            emoji: "📜",
+            song: "musica/cancion41.mp3",
+            letter: "Para Melissa, en el futuro:\n\nSi estás leyendo esto, significa que seguimos juntos, y eso solo me llena de alegría.\n\nQuiero que el tú del futuro sepa que el yo de hoy ya te amaba con toda certeza. Que ya sabía que eras la indicada. Que ya había decidido que quería construir algo hermoso contigo.\n\nEspero que para cuando leas esto, hayamos cumplido algunos de nuestros sueños. Que hayamos viajado a nuevos lugares, que nos hayamos reído mucho, que hayamos superado juntos las cosas difíciles que inevitablemente llegan.\n\nY espero que sigas siendo feliz. Eso es todo lo que quiero para ti: que seas feliz.\n\nCon amor desde el pasado, Carlos 📜",
+            funPhrase: "El yo de hoy ya sabía que eras la indicada 💫",
+            recoveryQuote: "Nuestro futuro juntos es lo más bonito que tengo 🌟",
+            gameType: 'timeline',
+            gameConfig: {
+                events: [
+                    { text: 'Empezamos a hablar', date: 'Febrero' },
+                    { text: 'Primer beso', date: '5 de junio' },
+                    { text: 'Primer viaje juntos (al mar)', date: 'Verano' },
+                    { text: 'Nos hicimos novios', date: '19 de octubre' },
+                    { text: 'Primera navidad juntos', date: 'Diciembre' },
+                    { text: 'Viaje a Medellín', date: '2025' },
+                    { text: 'Viaje a Montería', date: '2025' },
+                    { text: 'Las 25 rosas', date: '2025' }
+                ]
+            }
+        },
+        {
+            day: 42,
+            title: "Mi película favorita: la nuestra 🎬",
+            emoji: "🎬",
+            song: "musica/cancion42.mp3",
+            letter: "Amor,\n\nSi nuestra historia fuera una película, ¿cómo sería?\n\nEl primer acto: dos personas que se encuentran por casualidad (o quizás por destino) y empiezan a descubrir que tienen algo especial.\n\nEl segundo acto: momentos bonitos, risas, viajes, miradas que dicen más que las palabras. Y también momentos difíciles, porque así son las buenas películas — no todo es perfecto.\n\nEl tercer acto: todavía está escribiéndose. Y esa es mi parte favorita — saber que el final aún no existe y que lo estamos construyendo juntos, día a día.\n\nYo quiero ser tu coprotagonista para siempre. 🎬\n\nTe amo, Carlos",
+            funPhrase: "El guion de nuestra vida es el mejor que he leído 🎬",
+            recoveryQuote: "Nuestra historia es mi película favorita 💕",
+            gameType: 'whackhearts',
+            gameConfig: { duration: 45, speed: 1.5 }
+        },
+        {
+            day: 43,
+            title: "Lo que más me gusta de nosotros dos 🤝",
+            emoji: "🤝",
+            song: "musica/cancion43.mp3",
+            letter: "Mi amor,\n\nHoy quiero hablar de nosotros como equipo, como esa combinación especial que solo existimos tú y yo juntos:\n\nMe gusta que nos reímos de lo mismo. Hay pocas cosas más bonitas que compartir el mismo sentido del humor.\n\nMe gusta que podemos hablar de todo — de cosas importantes y de cosas completamente tontas — con la misma comodidad.\n\nMe gusta que nos complementamos. Donde yo soy débil, tú eres fuerte, y viceversa.\n\nMe gusta que somos amigos además de novios. Que hay una amistad real debajo de todo lo demás.\n\nMe gusta que cuando estamos juntos, ya no necesito nada más.\n\nSomos un buen equipo, mi amor. El mejor equipo. 🤝\n\nTe amo, Carlos",
+            funPhrase: "Somos el mejor equipo del mundo 🏆",
+            recoveryQuote: "Juntos somos invencibles 💪",
+            gameType: 'slots',
+            gameConfig: {
+                symbols: ['💕', '💗', '💖', '💝', '💘', '🌹', '⭐', '🦋'],
+                reels: 3,
+                prizes: ['¡Te amo infinito!', '¡Eres mi todo!', '¡Contigo todo es mejor!', '¡Mi persona favorita!']
+            }
+        },
+        {
+            day: 44,
+            title: "Nuestros mejores momentos 📸",
+            emoji: "📸",
+            song: "musica/cancion44.mp3",
+            letter: "Amor,\n\nCierro los ojos y aparecen imágenes de nosotros:\n\nNos veo en el mar, con la brisa en el pelo y las olas golpeando nuestros pies. Recuerdo exactamente cómo te reíste ese día.\n\nNos veo en el cine, con esa sala casi vacía que se sentía solo nuestra.\n\nNos veo en Medellín, caminando por calles desconocidas y sintiéndonos completamente en casa porque estábamos juntos.\n\nNos veo en momentos pequeños también: una videollamada larga, un mensaje de buenas noches, un 'te extraño' mandado a las 2am.\n\nCada uno de esos momentos es un tesoro para mí. 📸\n\nTe amo, Carlos",
+            funPhrase: "Nuestros recuerdos son mi colección más valiosa 📸",
+            recoveryQuote: "Los mejores momentos de mi vida tienen tu nombre 💕",
+            gameType: 'puzzle',
+            gameConfig: {
+                images: [
+                    'fotos/foto (98).jpeg', 'fotos/foto (79).jpeg', 'fotos/foto (118).jpeg',
+                    'fotos/foto (71).jpeg', 'fotos/foto (128).jpeg', 'fotos/foto (53).jpeg',
+                    'fotos/foto (122).jpeg', 'fotos/foto (63).jpeg', 'fotos/foto (58).jpeg',
+                    'fotos/foto (110).jpeg', 'fotos/foto (91).jpeg', 'fotos/foto (46).jpeg'
+                ],
+                gridSize: 4,
+                fallbackEmoji: '📸'
+            }
+        },
+        {
+            day: 45,
+            title: "La canción que más me recuerda a ti 🎵",
+            emoji: "🎵",
+            song: "musica/cancion45.mp3",
+            letter: "Amor,\n\nHay canciones que ya no puedo escuchar sin pensar en ti. Algunas porque las hemos escuchado juntos, otras porque sus letras dicen exactamente lo que yo siento y no sé cómo decirte.\n\nCada vez que escucho nuestra música, apareces tú. Y es de las mejores formas de recordarte.\n\nLa música tiene ese poder — de transportarte a un momento, a una sensación, a una persona.\n\nTú eres mi canción favorita. La que tengo en loop. La que nunca me cansa. La que siempre suena diferente pero siempre me llega igual de profundo.\n\nTe amo, Carlos 🎵",
+            funPhrase: "Eres la canción que siempre quiero escuchar 🎵",
+            recoveryQuote: "Contigo la vida tiene la mejor banda sonora 🎶",
+            gameType: 'rhythmlove',
+            gameConfig: { duration: 45 }
+        },
+        {
+            day: 46,
+            title: "Cuando no puedo dormir pienso en ti 🌙",
+            emoji: "🌙",
+            song: "musica/cancion46.mp3",
+            letter: "Amor,\n\nHay noches en que no puedo dormir. Me quedo mirando el techo en la oscuridad y mis pensamientos viajan, inevitablemente, hasta ti.\n\nPienso en la última vez que te vi. En tu risa. En cómo me abrazaste.\n\nPienso en la próxima vez. En lo que vamos a hacer, en los lugares que quiero llevarte, en las cosas que tengo guardadas para decirte en persona.\n\nY de alguna forma, aunque me desvela, pensar en ti me tranquiliza también. Como saber que hay algo seguro y bonito esperándome.\n\nTú eres lo más bonito de lo que pienso cuando no puedo dormir. 🌙\n\nTe amo, Carlos",
+            funPhrase: "Cuando no puedo dormir, pienso en ti y ya no importa 🌙",
+            recoveryQuote: "Eres el sueño más bonito que tengo despierto 💫",
+            gameType: 'snakelove',
+            gameConfig: { gridSize: 15 }
+        },
+        {
+            day: 47,
+            title: "Una promesa para hoy y siempre 🤞",
+            emoji: "🤞",
+            song: "musica/cancion47.mp3",
+            letter: "Mi amor,\n\nHoy quiero hacerte una promesa. No de esas promesas vacías que se dicen y se olvidan, sino una de verdad:\n\nTe prometo que siempre voy a esforzarme por hacerte feliz. No porque sea perfecta, sino porque tú te mereces el esfuerzo.\n\nTe prometo que siempre voy a escucharte. Cuando necesites hablar, cuando necesites llorar, cuando necesites reír.\n\nTe prometo que voy a estar cuando me necesites. No siempre perfecto, pero siempre presente.\n\nTe prometo que voy a seguir eligiéndote, cada día, con la misma certeza con la que te elegí el primer día.\n\nEsa es mi promesa. 🤞\n\nCon todo mi amor, Carlos",
+            funPhrase: "Esta promesa viene del lugar más profundo de mi corazón 🤞",
+            recoveryQuote: "Una promesa hecha con amor dura para siempre 💕",
+            gameType: 'roulette',
+            gameConfig: {
+                prizes: [
+                    '💌 Una carta especial mañana',
+                    '🌹 25 besos virtuales',
+                    '💕 "Te amo" dicho 100 veces',
+                    '🎵 Una serenata sorpresa',
+                    '📸 Una foto tuya favorita mía',
+                    '🤗 Un abrazo muy apretado la próxima vez que nos veamos',
+                    '💫 Una promesa secreta',
+                    '🌟 Tú eliges el plan del próximo encuentro'
+                ]
+            }
+        },
+        {
+            day: 48,
+            title: "Gracias por todo lo que me das 🙏",
+            emoji: "🙏",
+            song: "musica/cancion48.mp3",
+            letter: "Amor mío,\n\nHoy quiero darte las gracias. Las gracias de verdad, de las que vienen del corazón:\n\nGracias por confiar en mí. Por dejarme conocerte de verdad.\n\nGracias por tu paciencia. Por aguantarme en mis días difíciles y seguir eligiéndome.\n\nGracias por tu amor. Por dármelo sin que yo siempre lo merezca, pero siempre con la intención de hacerme mejor.\n\nGracias por tu honestidad. Por decirme las cosas como son, aunque a veces no sean las que quiero escuchar.\n\nGracias por existir y por ser parte de mi vida. 🙏\n\nTuyo, Carlos",
+            funPhrase: "Gracias por ser tú y por dejarme amarte 🙏",
+            recoveryQuote: "Tenerte a ti es el regalo más grande 💝",
+            gameType: 'magicboxes',
+            gameConfig: {
+                boxes: 9,
+                prizes: [
+                    '💌 "Gracias por existir, mi amor"',
+                    '🌹 "Eres lo más bonito de mi vida"',
+                    '💕 "Te amo más de lo que puedo expresar"',
+                    '⭐ "Contigo todo tiene sentido"',
+                    '🌟 "Eres mi lugar favorito en el mundo"',
+                    '💝 "Gracias por elegirme cada día"',
+                    '🎁 "El próximo encuentro será especial"',
+                    '💫 "Mi vida contigo es exactamente lo que quería"',
+                    '❤️ "Nada me separa de ti"'
+                ]
+            }
+        },
+        {
+            day: 49,
+            title: "Nuestro amor es de los que duran ♾️",
+            emoji: "♾️",
+            song: "musica/cancion49.mp3",
+            letter: "Amor,\n\nEl amor verdadero no siempre es de telenovela. No siempre hay música de fondo ni escenas perfectas.\n\nA veces el amor verdadero es quedarse. Es elegir a la otra persona incluso cuando hay desacuerdos. Es apostar por el nosotros incluso cuando el yo quiere salir a correr.\n\nY yo creo profundamente que lo nuestro es de ese tipo de amor. Del que aguanta, del que crece, del que se fortalece con el tiempo.\n\nNo sé lo que nos depara el futuro, pero sé que lo que siento por ti no es pasajero. Es de los que se quedan.\n\nParasiempre tuyo, Carlos ♾️",
+            funPhrase: "Lo nuestro es de los que duran ♾️",
+            recoveryQuote: "El amor verdadero crece con el tiempo 💕",
+            gameType: 'finddifferences',
+            gameConfig: {
+                differenceCount: 5,
+                images: ['fotos/foto (112).jpeg', 'fotos/foto (125).jpeg', 'fotos/foto (59).jpeg']
+            }
+        },
+        {
+            day: 50,
+            title: "Celebrando este momento 🎉",
+            emoji: "🎉",
+            song: "musica/cancion50.mp3",
+            letter: "¡Mi amor!\n\n¡Hoy es un día especial! 🎉\n\nNo porque sea una fecha marcada en el calendario, sino porque hoy quiero celebrar simplemente que existes, que eres mía y que somos nosotros.\n\nCelebro cada sonrisa que me has dado. Cada momento que hemos compartido. Cada conversación, cada viaje, cada plan cumplido y cada plan que todavía está por venir.\n\nCelebro que nos encontramos. Que decidimos apostar por esto. Que seguimos aquí, eligiéndonos.\n\nSi la vida es un regalo, tú eres el mejor regalo que he recibido jamás. 🎁\n\n¡Celebremos juntos!\nCarlos 🎉",
+            funPhrase: "¡Hoy celebro que existes y que eres mía! 🎉",
+            recoveryQuote: "Cada día contigo es una celebración 🎊",
+            games: [
+                { name: 'Trivia del Amor 50 ❓', emoji: '❓', type: 'trivia', config: { questions: [
+                    { q: '¿Cuántos meses llevamos juntos?', options: ['10', '12', 'Más de 12', '8'], correct: 2, explanation: '¡Y contando! 💕' },
+                    { q: '¿Cuál fue nuestro primer viaje?', options: ['Medellín', 'El mar', 'Montería', 'Tarazá'], correct: 1, explanation: 'Al mar, inolvidable.' },
+                    { q: 'Nuestra fecha de aniversario es...', options: ['5 de junio', '19 de octubre', '14 de febrero', '26 de septiembre'], correct: 1, explanation: '19 de octubre 💕' },
+                    { q: 'El número de flores que te di es...', options: ['12', '25', '50', '100'], correct: 1, explanation: '25 rosas 🌹' }
+                ]}},
+                { name: 'Juego de Memoria 🧠', emoji: '🧠', type: 'memory', config: { pairs: 8, emojiFallback: ['💕','💗','💖','💝','💘','💞','🌹','⭐','🦋','🌙','💫','✨'] }},
+                { name: 'Cajitas de Carlos 🎁', emoji: '🎁', type: 'magicboxes', config: { boxes: 9, prizes: [
+                    '🎉 "¡Feliz 50 días de universo, mi amor!"',
+                    '💕 "Te amo hoy más que ayer"',
+                    '🌟 "Eres la mejor parte de mi vida"',
+                    '🎊 "El futuro con nosotros es glorioso"',
+                    '💝 "50 días, 50 razones para amarte"',
+                    '🌹 "Mi amor por ti no tiene límite"',
+                    '✨ "Gracias por existir"',
+                    '💫 "El próximo encuentro será mágico"',
+                    '❤️ "Para siempre tuyo, Carlos"'
+                ]}}
+            ]
+        },
+        {
+            day: 51,
+            title: "Carta para cuando estés triste 💙",
+            emoji: "💙",
+            song: "musica/cancion51.mp3",
+            letter: "Mi amor,\n\nSi hoy estás triste, esta carta es especialmente para ti.\n\nSé que hay días difíciles. Días en que todo parece pesado, en que las cosas no salen como uno quiere, en que la cabeza no para de dar vueltas.\n\nEn esos días, quiero que recuerdes que no estás sola. Que yo estoy aquí, aunque sea a la distancia, pensando en ti y deseándote lo mejor.\n\nNo tienes que ser fuerte siempre. No tienes que tener todo bajo control. Puedes tener un día malo y mañana empezar de nuevo.\n\nLo que siento por ti no depende de tus días buenos. Te amo en todos tus días.\n\nPronto. 💙\nCarlos",
+            funPhrase: "Incluso en tus días difíciles, eres extraordinaria 💙",
+            recoveryQuote: "Siempre tendrás alguien que te quiere profundamente 💕",
+            gameType: 'rosehunt',
+            gameConfig: { cols: 8, rows: 8, targetCount: 25, duration: 45 }
+        },
+        {
+            day: 52,
+            title: "Las pequeñas cosas que me enamoran 🌼",
+            emoji: "🌼",
+            song: "musica/cancion52.mp3",
+            letter: "Amor mío,\n\nEl amor grande está hecho de cosas pequeñas. Y hoy quiero contarte las pequeñas cosas de ti que me enamoran:\n\nCómo me escribes cuando ves algo que crees que me va a gustar.\nCómo te emocionas con las cosas que amas.\nCómo cuidas a las personas que quieres.\nCómo eres detallista sin que nadie te lo pida.\nCómo recuerdas cosas que yo ni sé que conté.\nCómo me haces sentir especial sin hacer nada extraordinario, solo por ser tú.\n\nEstas cosas pequeñas valen más que cualquier gesto grande. Y me hacen amarte más cada día.\n\nTuyo siempre, Carlos 🌼",
+            funPhrase: "Las pequeñas cosas de ti son las que más me enamoran 🌼",
+            recoveryQuote: "El amor está en los detalles 💕",
+            gameType: 'fishing',
+            gameConfig: { columns: 6, duration: 45 }
+        },
+        {
+            day: 53,
+            title: "Hoy solo quiero que sepas 💌",
+            emoji: "💌",
+            song: "musica/cancion53.mp3",
+            letter: "Mi amor,\n\nHoy no tengo un tema específico. Hoy solo quiero que sepas algunas cosas:\n\nQue pienso en ti todos los días.\nQue tu felicidad importa muchísimo.\nQue me encanta que seas parte de mi vida.\nQue me haces muy bien.\nQue te extraño cuando no estás.\nQue me alegra cuando sé que estás bien.\nQue te admiro profundamente.\nQue te amo.\n\nEso es todo. No hace falta decir más.\n\nTe amo, Carlos 💌",
+            funPhrase: "Solo quería que lo supieras 💌",
+            recoveryQuote: "A veces las cosas más simples son las más poderosas 💕",
+            gameType: 'mastermind',
+            gameConfig: { codeLength: 4, maxAttempts: 8, colors: ['💗', '💛', '💙', '💚', '🧡', '💜'] }
+        },
+        {
+            day: 54,
+            title: "Lo que me inspiras a ser 🔥",
+            emoji: "🔥",
+            song: "musica/cancion54.mp3",
+            letter: "Amor,\n\nNo sé si lo sabes, pero me inspiras.\n\nDesde que estás en mi vida, quiero ser más paciente. Más atento. Más presente. Más la persona que tú mereces a tu lado.\n\nMe inspiras a ser más valiente para lo que importa, y a soltar lo que no vale la pena.\n\nMe inspiras a disfrutar más los momentos pequeños, como tú los disfrutas.\n\nMe inspiras a amar mejor, a querer más profundo, a elegir con más consciencia.\n\nSi me preguntaran en qué me has cambiado, diría: en todo, para bien. 🔥\n\nTuyo, Carlos",
+            funPhrase: "Me inspiras a ser la mejor versión de mí 🔥",
+            recoveryQuote: "Tu presencia en mi vida me hace mejor persona 💕",
+            gameType: 'letterorder',
+            gameConfig: {
+                duration: 60,
+                words: ['AMOR', 'BESO', 'MILO', 'FLORES', 'TARAZA', 'MEDELLIN', 'MELISSA', 'CARLOS', 'REINA', 'OCTUBRE', 'CORAZON', 'PROMESA', 'DESTINO', 'MAGIA', 'JUNTOS', 'SIEMPRE']
+            }
+        },
+        {
+            day: 55,
+            title: "Una carta de madrugada 🌙✨",
+            emoji: "🌙",
+            song: "musica/cancion55.mp3",
+            letter: "Amor,\n\nSon las 2am y no puedo dormir. No sé por qué exactamente. Tal vez es el silencio, o tal vez es que en el silencio es cuando más te pienso.\n\nMe pregunto qué estarás haciendo ahora mismo. Si también estarás despierta, si estarás soñando algo bonito.\n\nQuiero que sepas que eres lo último en lo que pienso antes de dormir y lo primero cuando me despierto. Que llevas viviendo en mi cabeza desde que te conocí y no me quejo para nada.\n\nQue te amo a las 2am igual que a las 2pm. Sin importar la hora, sin importar el día.\n\nBuenas noches, mi amor. 🌙\nCarlos",
+            funPhrase: "A las 2am y tú sigues siendo mi primer pensamiento 🌙",
+            recoveryQuote: "Siempre estás conmigo, incluso en el silencio de la noche 💫",
+            gameType: 'dodgebullets',
+            gameConfig: {}
+        },
+        {
+            day: 56,
+            title: "Nuestros lugares en común 🗺️",
+            emoji: "🗺️",
+            song: "musica/cancion56.mp3",
+            letter: "Mi amor,\n\nTenemos muchos lugares en común. No me refiero solo a los lugares físicos que hemos visitado juntos, sino a esos espacios que compartimos aunque estemos separados:\n\nEl mismo cielo (aunque desde distintos ángulos).\nLa misma canción favorita que suena en los dos cuando nos acordamos.\nEl mismo chat que nunca deja de tener mensajes nuevos.\nEl mismo amor que crece igual en los dos.\n\nY claro, los lugares de verdad también: los que ya conocemos juntos y los que aún nos faltan por descubrir.\n\nTenemos mucho camino por recorrer, mi amor. ¡Y vamos a recorrerlo! 🗺️\n\nTe amo, Carlos",
+            funPhrase: "El mundo entero es nuestro 🗺️",
+            recoveryQuote: "Muchos destinos nos faltan por explorar juntos 💕",
+            gameType: 'lovemaze',
+            gameConfig: { gridSize: 9 }
+        },
+        {
+            day: 57,
+            title: "Cuando estemos viejitos 👴👵",
+            emoji: "👴",
+            song: "musica/cancion57.mp3",
+            letter: "Mi amor,\n\nA veces imagino que ya somos viejitos. Sentados en algún lugar tranquilo, recordando todo lo que vivimos juntos.\n\nNos reímos de las tonterías que hicimos cuando éramos jóvenes. Contamos las mismas historias mil veces como si fueran nuevas. Todavía nos tomamos de la mano.\n\nTodavía me amas. Todavía te amo.\n\nY yo me pregunto: ¿qué vas a pensar del Carlos joven, del que te escribió estas cartas, del que inventó este universo para ti?\n\nEspero que pienses que valió la pena. Porque tú has valido cada segundo.\n\nTuyo por siempre, Carlos 👴💕",
+            funPhrase: "Quiero envejecer contigo y seguir tomándote de la mano 👴👵",
+            recoveryQuote: "Contigo quiero vivir una larga y hermosa historia 💕",
+            gameType: 'runnerjump',
+            gameConfig: {}
+        },
+        {
+            day: 58,
+            title: "Todo lo que hemos construido 🏗️",
+            emoji: "🏗️",
+            song: "musica/cancion58.mp3",
+            letter: "Amor mío,\n\nMirar atrás y ver todo lo que hemos construido me llena de orgullo y de amor.\n\nHemos construido confianza. Esa que no se da de un día para otro sino que se gana despacio, con honestidad y coherencia.\n\nHemos construido recuerdos. Muchos. Buenos y no tan buenos, pero todos nuestros.\n\nHemos construido un lenguaje propio — esas frases, esas referencias, esas bromas que solo nosotros entendemos.\n\nHemos construido un nosotros que es sólido, real y bonito.\n\nY esto es solo el principio. 🏗️\n\nTe amo, Carlos",
+            funPhrase: "Lo que hemos construido juntos es invaluable 🏗️",
+            recoveryQuote: "Todo lo que somos juntos es el resultado de cada día elegido 💕",
+            gameType: 'brickreveal',
+            gameConfig: { image: 'fotos/foto (139).jpeg', rows: 5, cols: 7, fallbackEmoji: '💕' }
+        },
+        {
+            day: 59,
+            title: "Carta para tu corazón 💓",
+            emoji: "💓",
+            song: "musica/cancion59.mp3",
+            letter: "Para el corazón de Melissa:\n\nSé que a veces dudas. Que a veces la vida se siente pesada y el amor asusta porque implica vulnerabilidad.\n\nPero quiero que sepas que tu corazón está en buenas manos. Que lo cuido como el tesoro que es.\n\nQue no tiene que estar perfectamente blindado conmigo. Que puede ser suave, abierto, vulnerable, porque yo nunca voy a usarlo en su contra.\n\nQue puede confiar.\n\nTe amo con la fuerza suficiente para los dos cuando tú no puedas. Y cuando puedas, amemos juntos.\n\nPara siempre tuyo, Carlos 💓",
+            funPhrase: "Tu corazón está a salvo conmigo 💓",
+            recoveryQuote: "Contigo me siento segura y amada 💕",
+            gameType: 'simonsays',
+            gameConfig: { rounds: 15 }
+        },
+        {
+            day: 60,
+            title: "El universo siempre será tuyo 🌌",
+            emoji: "🌌",
+            song: "musica/cancion60.mp3",
+            letter: "Mi amor,\n\nLlegamos al día 60 de este universo. Pero que quede claro: esto no termina aquí.\n\nEste universo es tuyo para siempre. Va a seguir girando, va a seguir llenándose de frases, de recuerdos, de amor.\n\nCuando lo abras, aquí voy a estar. En cada carta, en cada juego, en cada frase que flota por la pantalla.\n\nGracias por haber caminado este camino conmigo. Gracias por dejarte querer. Gracias por quererme.\n\nEl universo seguirá expandiéndose, igual que nuestro amor. No hay límite.\n\n**Infinitamente tuyo,\nCarlos 🌌💕**\n\n¿Lista para seguir?\nEste es el final del Día 60... pero el comienzo de lo que sigue. ✨",
+            funPhrase: "Este universo siempre va a ser tuyo, mi amor 🌌",
+            recoveryQuote: "60 días de amor, y esto es solo el comienzo ✨",
+            gameType: 'monthcelebration',
+            gameConfig: {
+                name: 'Melissa',
+                achievement: 'Exploradora del Universo del Amor',
+                message: 'Has recorrido 60 días de amor, juegos y recuerdos. Este universo fue creado especialmente para ti y seguirá siendo tuyo para siempre. 💕',
+                from: 'Carlos'
             }
         }
     ];

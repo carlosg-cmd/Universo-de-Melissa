@@ -336,18 +336,53 @@
             msgEl.textContent = BIRTHDAY_CONTENT.dailyMsg;
         } else {
             document.body.classList.remove('theme-birthday');
-            dayEl.textContent = dayNumber;
 
-            // Get today's content
+            // ===== SHOW DATE BADGE INSTEAD OF DAY NUMBER =====
+            const now = new Date();
+            const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+            const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                                'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+            const dayName = dayNames[now.getDay()];
+            const dayNum = now.getDate();
+            const monthName = monthNames[now.getMonth()];
+
+            // Pick a seasonal/romantic emoji based on month
+            const monthEmojis = ['❄️','🌹','🌸','🌼','🌻','☀️','🌞','🌿','🍂','🎃','🍁','✨'];
+            const seasonEmoji = monthEmojis[now.getMonth()];
+
+            if (dayCounterEl) {
+                dayCounterEl.innerHTML = `<span class="day-badge">${dayName.charAt(0).toUpperCase() + dayName.slice(1)}, ${dayNum} de ${monthName} ${seasonEmoji}</span>`;
+            }
+
+            // Get today's content - use romantic message instead of recovery
             if (typeof DailyContent !== 'undefined') {
                 const today = DailyContent.getDay(dayNumber);
                 if (today && today.recoveryQuote) {
                     msgEl.textContent = today.recoveryQuote;
                 } else {
-                    msgEl.textContent = 'Cada día estás más cerca de estar al 100% 💪';
+                    // Romantic fallback messages (rotated by day of week)
+                    const romanticFallbacks = [
+                        'Pensé en ti al despertar hoy 💫',
+                        'Este universo gira alrededor de ti 🌌',
+                        'Cada día contigo es mi favorito ❤️',
+                        'Te extraño, te amo, te pienso 💕',
+                        'El mejor día es cuando estás tú ✨',
+                        'Tú eres mi lugar favorito en el mundo 🌍',
+                        'Hoy y siempre, eres la indicada 💫'
+                    ];
+                    msgEl.textContent = romanticFallbacks[now.getDay()];
                 }
             } else {
-                msgEl.textContent = 'Cada día estás más cerca de estar al 100% 💪';
+                const romanticFallbacks = [
+                    'Pensé en ti al despertar hoy 💫',
+                    'Este universo gira alrededor de ti 🌌',
+                    'Cada día contigo es mi favorito ❤️',
+                    'Te extraño, te amo, te pienso 💕',
+                    'El mejor día es cuando estás tú ✨',
+                    'Tú eres mi lugar favorito en el mundo 🌍',
+                    'Hoy y siempre, eres la indicada 💫'
+                ];
+                msgEl.textContent = romanticFallbacks[now.getDay()];
             }
         }
 
@@ -681,6 +716,104 @@
     }
 
     // =============================================
+    //  STICKER SYSTEM
+    // =============================================
+    const STICKERS = [
+        { id: 'first_trivia', emoji: '🧠', name: 'Genio del Amor', condition: 'trivia', message: 'Demostraste que nos conoces perfectamente. ¡Orgullo total! 🧠' },
+        { id: 'first_puzzle', emoji: '🧩', name: 'Guerrera del Puzzle', condition: 'puzzle', message: '¡Armaste nuestro recuerdo pieza a pieza! Eres increíble. 🧩' },
+        { id: 'first_memory', emoji: '⭐', name: 'Memoria de Oro', condition: 'memory', message: '¡Tu memoria es tan buena como tu corazón! ⭐' },
+        { id: 'first_hangman', emoji: '🌸', name: 'Descifra Corazones', condition: 'hangman', message: '¡Descubriste las palabras más bonitas del universo! 🌸' },
+        { id: 'first_wordsearch', emoji: '🔍', name: 'Buscadora de Amor', condition: 'wordsearch', message: '¡Encontraste todas las palabras de nuestro amor! 🔍' },
+        { id: 'first_catchhearts', emoji: '💖', name: 'Cazacorazones', condition: 'catchhearts', message: '¡Atrapaste mi corazón, igual que en la vida real! 💖' },
+        { id: 'first_roulette', emoji: '🎚️', name: 'Suertuda del Amor', condition: 'roulette', message: '¡La ruleta del amor siempre te da lo mejor! 🎚️' },
+        { id: 'first_snakelove', emoji: '💏', name: 'Serpiente Enamorada', condition: 'snakelove', message: '¡Recorriste el camino del amor sin perderte! 💏' },
+        { id: 'first_lovemaze', emoji: '🌀', name: 'Exploradora del Laberinto', condition: 'lovemaze', message: '¡Encontraste la salida, igual que encuentras lo mejor de todo! 🌀' },
+        { id: 'read_5_letters', emoji: '💌', name: 'Lectora Dedicada', condition: 'letters_5', message: '¡Ya leíste 5 cartas! Gracias por recibirlas con tanto amor. 💌' },
+        { id: 'read_10_letters', emoji: '📚', name: 'Devora-Cartas', condition: 'letters_10', message: '¡Diez cartas leidas! Eres la mejor lectora del universo. 📚' },
+        { id: 'day_30', emoji: '🏆', name: 'Exploradora 30 Días', condition: 'day_30', message: '¡30 días de universo! Gracias por estar aquí cada día. 🏆' },
+        { id: 'day_60', emoji: '🌌', name: 'Reina del Universo', condition: 'day_60', message: '¡60 días de amor y este universo siempre será tuyo. 🌌💕' },
+    ];
+
+    function getUnlockedStickers() {
+        return JSON.parse(localStorage.getItem('melissa_stickers') || '[]');
+    }
+
+    function saveSticker(stickerId) {
+        const unlocked = getUnlockedStickers();
+        if (!unlocked.includes(stickerId)) {
+            unlocked.push(stickerId);
+            localStorage.setItem('melissa_stickers', JSON.stringify(unlocked));
+            return true; // newly unlocked
+        }
+        return false;
+    }
+
+    function tryUnlockSticker(condition) {
+        const sticker = STICKERS.find(s => s.condition === condition);
+        if (!sticker) return;
+        const isNew = saveSticker(sticker.id);
+        if (isNew) {
+            showStickerUnlocked(sticker);
+        }
+    }
+
+    // Track letter reads for sticker unlocking
+    function trackLetterRead() {
+        const count = parseInt(localStorage.getItem('melissa_letters_read') || '0') + 1;
+        localStorage.setItem('melissa_letters_read', count);
+        if (count === 5) tryUnlockSticker('letters_5');
+        if (count === 10) tryUnlockSticker('letters_10');
+    }
+
+    // Track day stickers
+    function checkDayStickers() {
+        const dayNumber = typeof DailyContent !== 'undefined' ? DailyContent.getCurrentDay() : 1;
+        if (dayNumber >= 30) tryUnlockSticker('day_30');
+        if (dayNumber >= 60) tryUnlockSticker('day_60');
+    }
+
+    function showStickerUnlocked(sticker) {
+        const overlay = document.createElement('div');
+        overlay.style.cssText = `
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); z-index: 5000;
+            display: flex; align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease;
+        `;
+        overlay.innerHTML = `
+            <div style="
+                background: linear-gradient(135deg, rgba(10,20,40,0.98) 0%, rgba(0,30,50,0.98) 100%);
+                border: 2px solid var(--gold); border-radius: 24px; padding: 40px 30px;
+                text-align: center; max-width: 320px; width: 90%;
+                box-shadow: 0 0 60px rgba(255,213,79,0.4), 0 20px 60px rgba(0,0,0,0.5);
+                animation: stickerPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            ">
+                <div style="font-size: 4.5rem; margin-bottom: 10px; animation: heartBeat 1.5s infinite;">${sticker.emoji}</div>
+                <div style="color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;">¡Sticker desbloqueado!</div>
+                <h2 style="color: #fff; font-size: 1.4rem; margin-bottom: 15px; font-family: var(--font-decorative);">${sticker.name}</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 25px;">${sticker.message}</p>
+                <button id="sticker-ok-btn" style="
+                    background: var(--gold); color: #000; border: none; padding: 12px 30px;
+                    border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer;
+                    width: 100%; font-family: var(--font-body);
+                ">¡Gracias! 😊</button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        document.getElementById('sticker-ok-btn').addEventListener('click', () => {
+            overlay.style.animation = 'fadeOut 0.3s ease forwards';
+            setTimeout(() => overlay.remove(), 300);
+        });
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => overlay.remove(), 300);
+            }
+        });
+        if (window.notifyCarlos) window.notifyCarlos(`Melissa desbloqueó el sticker: "${sticker.name}" ${sticker.emoji}`);
+    }
+
+    // =============================================
     //  NAVIGATION & MODALS
     // =============================================
     function setupNavigation() {
@@ -931,6 +1064,8 @@
         }
 
         openModal('letter-modal');
+        // Track letter reads for sticker system
+        trackLetterRead();
     }
 
     function openGameModal() {
@@ -1105,6 +1240,8 @@
                         
                         if (window.notifyCarlos) window.notifyCarlos(`Melissa empezó el juego: ${game.name}.`);
                         currentGameInstance = launchGame(game.type, game.config, gameContainer);
+                        // Try to unlock sticker for this game type
+                        tryUnlockSticker(game.type);
                     };
                     menuDiv.appendChild(btn);
                 });
@@ -1113,6 +1250,8 @@
             } else if (today.gameType) {
                 if (window.notifyCarlos) window.notifyCarlos(`Melissa acaba de abrir el juego del Día ${dayNumber}.`);
                 currentGameInstance = launchGame(today.gameType, today.gameConfig || {}, gameArea);
+                // Try to unlock sticker for this game type
+                tryUnlockSticker(today.gameType);
             } else {
                 titleEl.textContent = '🎮 Juego del Día';
                 gameArea.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:40px;">¡Hoy es un día especial sin juego! Disfruta tu carta 💌</p>';
@@ -1251,6 +1390,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         initPinScreen();
+        // Check for day-milestone stickers on app load
+        setTimeout(() => checkDayStickers(), 2000);
 
         // Alerta de actualización V4
         if (!localStorage.getItem('melisa_update_v4_seen')) {
