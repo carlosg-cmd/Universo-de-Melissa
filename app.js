@@ -460,6 +460,19 @@
         setupUniverseEvents();
         setupNavigation();
         animate();
+
+        // Update Feria challenge badge & show announcement if active today
+        updateFeriaNavBadge();
+        const curDay = typeof DailyContent !== 'undefined' ? DailyContent.getCurrentDay() : 1;
+        const curToday = typeof DailyContent !== 'undefined' ? DailyContent.getDay(curDay) : null;
+        if (curToday && curToday.feriaGoal) {
+            const won = getFeriaWonGames(curDay);
+            if (won.length < curToday.feriaGoal) {
+                setTimeout(() => {
+                    showCustomNotification(`🎪 ¡Misión Especial de Hoy! Juega y gana ${curToday.feriaGoal} juegos de la feria para ganar un premio sorpresa 🎁 (${won.length}/${curToday.feriaGoal})`, 9000);
+                }, 2500);
+            }
+        }
     }
 
     function resizeCanvas() {
@@ -1084,6 +1097,106 @@
         trackLetterRead();
     }
 
+    // =============================================
+    //  FERIA 9-GAME CHALLENGE & REWARD
+    // =============================================
+    function getFeriaWonGames(dayNumber) {
+        try {
+            const raw = localStorage.getItem(`melissa_feria_won_day_${dayNumber}`);
+            const arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveFeriaWonGames(dayNumber, list) {
+        localStorage.setItem(`melissa_feria_won_day_${dayNumber}`, JSON.stringify(list));
+    }
+
+    function updateFeriaNavBadge() {
+        const gameBtn = document.getElementById('nav-game');
+        if (!gameBtn) return;
+        const existing = gameBtn.querySelector('.nav-feria-badge');
+        if (existing) existing.remove();
+
+        const dayNumber = typeof DailyContent !== 'undefined' ? DailyContent.getCurrentDay() : 1;
+        const today = typeof DailyContent !== 'undefined' ? DailyContent.getDay(dayNumber) : null;
+        if (!today || !today.feriaGoal) return;
+
+        const won = getFeriaWonGames(dayNumber);
+        const badge = document.createElement('span');
+        badge.className = 'nav-feria-badge';
+        badge.textContent = won.length >= today.feriaGoal ? '🏆 ¡Premio!' : `🎁 ${won.length}/${today.feriaGoal}`;
+        gameBtn.appendChild(badge);
+    }
+
+    function showFeriaRewardModal(today) {
+        if (!today || !today.feriaRewardImage) return;
+        const prev = document.getElementById('feria-reward-overlay');
+        if (prev) prev.remove();
+
+        const overlay = document.createElement('div');
+        overlay.id = 'feria-reward-overlay';
+        overlay.className = 'feria-reward-overlay';
+        overlay.innerHTML = `
+            <div class="feria-reward-card">
+                <div style="font-size: 2.5rem; margin-bottom: 4px;">🎉🏆🎬</div>
+                <h2 style="color: var(--gold); font-size: 1.35rem; margin-bottom: 6px; font-family: var(--font-body);">${today.feriaRewardTitle || '¡PREMIO DESBLOQUEADO!'}</h2>
+                <p style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.4;">${today.feriaRewardSubtitle || '¡Ganaste 9 juegos de la feria!'}</p>
+                <img src="${today.feriaRewardImage}" alt="Premio Sorpresa" class="feria-reward-img">
+                <button id="feria-reward-close" class="btn" style="background: linear-gradient(90deg, var(--gold), #ff8f00); color: #000; font-weight: 700; width: 100%; border-radius: 25px; padding: 13px 20px; font-size: 1rem;">
+                    💖 ¡Me encanta, ahí estaré!
+                </button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        const closeReward = () => {
+            overlay.style.animation = 'fadeOut 0.25s ease forwards';
+            setTimeout(() => overlay.remove(), 250);
+        };
+        document.getElementById('feria-reward-close').addEventListener('click', closeReward);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeReward();
+        });
+    }
+
+    window.onFeriaGameWon = function(gameType) {
+        if (!gameType || typeof DailyContent === 'undefined') return;
+        const dayNumber = DailyContent.getCurrentDay();
+        const today = DailyContent.getDay(dayNumber);
+        if (!today || !today.feriaGoal) return;
+
+        const won = getFeriaWonGames(dayNumber);
+        const alreadyWon = won.includes(gameType);
+        if (!alreadyWon) {
+            won.push(gameType);
+            saveFeriaWonGames(dayNumber, won);
+            updateFeriaNavBadge();
+
+            const miniBar = document.getElementById('feria-mini-bar');
+            if (miniBar) {
+                miniBar.textContent = won.length >= today.feriaGoal
+                    ? `🏆 ¡Completaste los ${today.feriaGoal} juegos! Ya puedes reclamar tu premio 🎁`
+                    : `🎯 Reto de hoy: ${won.length} / ${today.feriaGoal} juegos ganados para tu premio 🎁`;
+            }
+
+            if (window.notifyCarlos) {
+                window.notifyCarlos(`🎪 Melissa ganó "${gameType}" en la feria (${won.length}/${today.feriaGoal}).`);
+            }
+
+            if (won.length < today.feriaGoal) {
+                showCustomNotification(`🎉 ¡Juego ganado! Llevas ${won.length} de ${today.feriaGoal} juegos para ganar tu premio 🎁`, 5000);
+            } else if (won.length === today.feriaGoal) {
+                if (window.notifyCarlos) {
+                    window.notifyCarlos(`🏆🎬 ¡MELISSA GANÓ LOS ${today.feriaGoal} JUEGOS DE LA FERIA Y DESBLOQUEÓ EL PREMIO DEL CINE (AVENGERS: DOOMSDAY)!`);
+                }
+                setTimeout(() => showFeriaRewardModal(today), 850);
+            }
+        }
+    };
+
     function openGameModal() {
         const dayNumber = typeof DailyContent !== 'undefined' ? DailyContent.getCurrentDay() : 1;
         const today = typeof DailyContent !== 'undefined' ? DailyContent.getDay(dayNumber) : null;
@@ -1217,8 +1330,44 @@
 
         if (today && typeof UniverseGames !== 'undefined') {
             if (today.games && Array.isArray(today.games)) {
-                titleEl.textContent = today.day === 9 ? '🏆 Festival Mundialista del Amor' : today.day === 13 ? '🎪 El Gran Repaso del Amor' : '🎡 Festival de Juegos';
+                titleEl.textContent = today.day === 9 ? '🏆 Festival Mundialista del Amor' : today.day === 13 ? '🎪 El Gran Repaso del Amor' : today.feriaGoal ? '🎪 Feria de Juegos — Reto Especial' : '🎡 Festival de Juegos';
                 if (window.notifyCarlos) window.notifyCarlos(`Melissa abrió el Festival de Juegos del Día ${dayNumber}.`);
+
+                const wonGames = today.feriaGoal ? getFeriaWonGames(dayNumber) : [];
+                if (today.feriaGoal) {
+                    const goal = today.feriaGoal;
+                    const count = Math.min(wonGames.length, goal);
+                    const pct = Math.round((count / goal) * 100);
+                    const banner = document.createElement('div');
+                    banner.className = 'feria-challenge-banner' + (wonGames.length >= goal ? ' completed' : '');
+
+                    if (wonGames.length >= goal) {
+                        banner.innerHTML = `
+                            <div class="feria-challenge-title">🏆 ¡RETO COMPLETADO! (${wonGames.length}/${goal})</div>
+                            <p class="feria-challenge-desc">¡Felicidades mi amor! Ganaste los ${goal} juegos de la feria. Aquí está tu premio sorpresa 💖</p>
+                            <button id="open-feria-reward-btn" class="btn" style="background: linear-gradient(90deg, var(--gold), #ff8f00); color: #000; font-weight: 700; width: 100%; border-radius: 24px; padding: 12px 18px;">
+                                🎬 Ver mi Premio Sorpresa 🎁
+                            </button>
+                        `;
+                    } else {
+                        banner.innerHTML = `
+                            <div class="feria-challenge-title">🎁 ¡Anuncio Especial de Hoy! 🏆</div>
+                            <p class="feria-challenge-desc">Debes ganar <strong>${goal} juegos diferentes</strong> de la feria para ganar un premio sorpresa ✨</p>
+                            <div class="feria-progress-row">
+                                <div class="feria-progress-track">
+                                    <div class="feria-progress-fill" style="width: ${pct}%"></div>
+                                </div>
+                                <span class="feria-progress-text">${count} / ${goal} ganados</span>
+                            </div>
+                        `;
+                    }
+                    gameArea.appendChild(banner);
+
+                    const rewardBtn = banner.querySelector('#open-feria-reward-btn');
+                    if (rewardBtn) {
+                        rewardBtn.onclick = () => showFeriaRewardModal(today);
+                    }
+                }
                 
                 const menuDiv = document.createElement('div');
                 menuDiv.className = 'game-menu';
@@ -1231,11 +1380,23 @@
                 
                 today.games.forEach((game, index) => {
                     const btn = document.createElement('button');
-                    btn.className = 'btn';
+                    const isDone = wonGames.includes(game.type);
+                    btn.className = 'btn' + (isDone ? ' feria-game-done' : '');
                     const emoji = game.emoji || emojis[index % emojis.length];
-                    btn.textContent = `${emoji} ${game.name || 'Sorpresa'}`;
+                    btn.textContent = `${isDone ? '✅ ' : ''}${emoji} ${game.name || 'Sorpresa'}`;
                     btn.onclick = () => {
                         gameArea.innerHTML = '';
+
+                        if (today.feriaGoal) {
+                            const currentWon = getFeriaWonGames(dayNumber);
+                            const miniBar = document.createElement('div');
+                            miniBar.id = 'feria-mini-bar';
+                            miniBar.className = 'feria-mini-bar';
+                            miniBar.textContent = currentWon.length >= today.feriaGoal
+                                ? `🏆 ¡Completaste los ${today.feriaGoal} juegos! Vuelve al menú para ver tu premio 🎁`
+                                : `🎯 Reto de hoy: ${currentWon.length} / ${today.feriaGoal} juegos ganados para tu premio 🎁`;
+                            gameArea.appendChild(miniBar);
+                        }
                         
                         const backBtn = document.createElement('button');
                         backBtn.className = 'btn';
@@ -1379,7 +1540,7 @@
     // PWA Service Worker Registration
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=46').then(reg => {
+        navigator.serviceWorker.register('sw.js?v=60').then(reg => {
             reg.update();
         }).catch(err => console.log('Service Worker failed', err));
     });

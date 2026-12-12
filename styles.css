@@ -1676,3 +1676,139 @@ body.theme-birthday .day-badge {
     white-space: nowrap;
 }
 
+/* ===== FERIA 9-GAME CHALLENGE & REWARD ===== */
+#nav-game {
+    position: relative;
+}
+
+.nav-feria-badge {
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    background: linear-gradient(135deg, #ffd54f, #ff8f00);
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(255, 213, 79, 0.6);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.feria-challenge-banner {
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.16) 0%, rgba(0, 229, 255, 0.12) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    text-align: center;
+    box-shadow: 0 0 24px rgba(255, 213, 79, 0.22);
+}
+
+.feria-challenge-banner.completed {
+    background: linear-gradient(135deg, rgba(105, 240, 174, 0.18) 0%, rgba(255, 213, 79, 0.18) 100%);
+    border-color: var(--green);
+    box-shadow: 0 0 28px rgba(105, 240, 174, 0.3);
+}
+
+.feria-challenge-title {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.feria-challenge-banner.completed .feria-challenge-title {
+    color: var(--green);
+}
+
+.feria-challenge-desc {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.feria-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feria-progress-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.feria-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.feria-progress-text {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.feria-mini-bar {
+    width: 100%;
+    background: rgba(255, 213, 79, 0.12);
+    border: 1px solid rgba(255, 213, 79, 0.45);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.feria-game-done {
+    border-color: var(--green) !important;
+    background: rgba(105, 240, 174, 0.12) !important;
+}
+
+.feria-reward-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 8, 16, 0.92);
+    z-index: 6000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: fadeIn 0.3s ease;
+}
+
+.feria-reward-card {
+    background: linear-gradient(145deg, rgba(10, 20, 40, 0.98), rgba(4, 18, 32, 0.98));
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 20px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 213, 79, 0.35);
+    animation: stickerPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feria-reward-img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 213, 79, 0.4);
+    margin: 12px 0 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+

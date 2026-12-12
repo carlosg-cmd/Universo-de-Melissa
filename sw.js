@@ -1,4 +1,4 @@
-const CACHE_NAME = 'melissa-store-v59';
+const CACHE_NAME = 'melissa-store-v60';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

@@ -2171,23 +2171,15 @@ const DailyContent = (function() {
             day: 47,
             title: "Una promesa para hoy y siempre 🤞",
             emoji: "🤞",
-            song: "musica/cancion47.mp3",
+            song: "musica/cancion25.mp3",
             letter: "Mi amor,\n\nHoy quiero hacerte una promesa. No de esas promesas vacías que se dicen y se olvidan, sino una de verdad:\n\nTe prometo que siempre voy a esforzarme por hacerte feliz. No porque sea perfecta, sino porque tú te mereces el esfuerzo.\n\nTe prometo que siempre voy a escucharte. Cuando necesites hablar, cuando necesites llorar, cuando necesites reír.\n\nTe prometo que voy a estar cuando me necesites. No siempre perfecto, pero siempre presente.\n\nTe prometo que voy a seguir eligiéndote, cada día, con la misma certeza con la que te elegí el primer día.\n\nEsa es mi promesa. 🤞\n\nCon todo mi amor, Carlos",
             funPhrase: "Esta promesa viene del lugar más profundo de mi corazón 🤞",
             recoveryQuote: "Una promesa hecha con amor dura para siempre 💕",
-            gameType: 'roulette',
-            gameConfig: {
-                prizes: [
-                    '💌 Una carta especial mañana',
-                    '🌹 25 besos virtuales',
-                    '💕 "Te amo" dicho 100 veces',
-                    '🎵 Una serenata sorpresa',
-                    '📸 Una foto tuya favorita mía',
-                    '🤗 Un abrazo muy apretado la próxima vez que nos veamos',
-                    '💫 Una promesa secreta',
-                    '🌟 Tú eliges el plan del próximo encuentro'
-                ]
-            }
+            feriaGoal: 9,
+            feriaRewardImage: 'fotos/premio_avengers_cine.jpg',
+            feriaRewardTitle: '🎬 ¡PREMIO DESBLOQUEADO! 🍿',
+            feriaRewardSubtitle: '¡Ganaste 9 juegos de la feria! Separa esta fecha, mi amor 💖',
+            games: []
         },
         {
             day: 48,
@@ -2375,6 +2367,13 @@ const DailyContent = (function() {
             }
         }
     ];
+
+    // Share the Feria games catalog with December 12 (Day 47)
+    const feriaSourceDay = days.find(d => d.day === 32);
+    const dec12ChallengeDay = days.find(d => d.day === 47);
+    if (feriaSourceDay && dec12ChallengeDay && Array.isArray(feriaSourceDay.games)) {
+        dec12ChallengeDay.games = feriaSourceDay.games;
+    }
 
     return {
         startDate: START_DATE,

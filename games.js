@@ -6,6 +6,13 @@
 const UniverseGames = (function() {
     'use strict';
 
+    // Helper to notify app when a game is won/completed
+    function reportGameWin(gameType) {
+        if (typeof window.onFeriaGameWon === 'function') {
+            window.onFeriaGameWon(gameType);
+        }
+    }
+
     // Helper to celebrate wins
     function celebrate(container, message) {
         const celeb = document.createElement('div');
@@ -133,6 +140,7 @@ const UniverseGames = (function() {
                 resetBoard();
                 if (matches === pairsCount) {
                     if (window.notifyCarlos) window.notifyCarlos("🎮 Melissa acaba de ganar el Juego de Memoria.");
+                    reportGameWin('memory');
                     setTimeout(() => celebrate(container, `¡Lo lograste en ${moves} movimientos!`), 500);
                 }
             } else {
@@ -308,6 +316,7 @@ const UniverseGames = (function() {
                                 
                                 if(foundWords.size === words.length) {
                                     if (window.notifyCarlos) window.notifyCarlos("🎮 Melissa acaba de encontrar todas las palabras en la Sopa de Letras.");
+                                    reportGameWin('wordsearch');
                                     setTimeout(() => celebrate(wsContainer, '¡Encontraste todas nuestras palabras!'), 500);
                                 }
                             }
@@ -406,6 +415,7 @@ const UniverseGames = (function() {
         function showScore() {
             progressDiv.firstChild.style.width = '100%';
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa terminó la Trivia con un puntaje de ${score}/${questions.length}.`);
+            if (score >= 1) reportGameWin('trivia');
             qContainer.innerHTML = `
                 <div class="game-trivia-score">
                     <div class="game-trivia-score-number">${score} / ${questions.length}</div>
@@ -532,6 +542,7 @@ const UniverseGames = (function() {
             
             if (checkWin(tiles)) {
                 if (window.notifyCarlos) window.notifyCarlos("🎮 Melissa acaba de armar el Rompecabezas deslizante.");
+                reportGameWin('puzzle');
                 setTimeout(() => {
                     board.innerHTML = '';
                     board.style.display = 'block';
@@ -638,6 +649,7 @@ const UniverseGames = (function() {
             if (val === a || val.includes(a)) {
                 resultDiv.className = 'game-riddle-result correct';
                 resultDiv.textContent = '¡Correcto mi amor! 💕';
+                reportGameWin('riddle');
                 celebrate(rContainer, '¡Qué inteligente eres!');
             } else {
                 resultDiv.className = 'game-riddle-result incorrect';
@@ -754,6 +766,7 @@ const UniverseGames = (function() {
             }
             if (won) {
                 if (window.notifyCarlos) window.notifyCarlos("🎮 Melissa acaba de descubrir la frase secreta del girasol.");
+                reportGameWin('hangman');
                 keyboardDiv.style.display = 'none';
                 setTimeout(() => {
                     celebrate(wrapper, '¡Descubriste la frase secreta!');
@@ -1030,6 +1043,7 @@ const UniverseGames = (function() {
                 
                 if (landedSlice.isWin) {
                     celebrate(wrapper, '¡GANASTE EL PREMIO SORPRESA! 🎉');
+                    reportGameWin('roulette');
                     if (window.notifyCarlos) window.notifyCarlos(`🏆 ¡MELISSA GANÓ EL PREMIO EN LA RULETA (Intento ${spins})!`);
                     spinBtn.style.display = 'none';
                     
@@ -1333,6 +1347,7 @@ const UniverseGames = (function() {
             
             if (win || score >= 1000) {
                 celebrate(wrapper, '¡OBJETIVO CUMPLIDO! 🎉');
+                reportGameWin('catchhearts');
                 if (window.notifyCarlos) window.notifyCarlos(`💖 Melissa desbloqueó el premio real de Atrapa mi Corazón (${score} pts, ${totalAttempts} partidas).`);
                 overlay.innerHTML = `
                     <h2 style="color:var(--gold); margin-bottom:10px; text-shadow: 0 0 10px rgba(255,215,0,0.5); font-size:1.35rem;">¡PREMIO REAL #1 DESBLOQUEADO! 🎉</h2>
@@ -1582,6 +1597,7 @@ const UniverseGames = (function() {
                         setTimeout(() => {
                             statusEl.innerHTML = '<span style="color:var(--gold)">¡GANASTE TU PREMIO REAL #2! 🎉</span>';
                             celebrate(wrapper, '¡INCREÍBLE!');
+                            reportGameWin('simonsays');
                             if (window.notifyCarlos) window.notifyCarlos(`🧠 Melissa ganó Simón Dice del Amor (${score} pts, ${attempts} partidas).`);
                             
                             const winMsg = document.createElement('div');
@@ -1914,6 +1930,7 @@ const UniverseGames = (function() {
                     modalOverlay.remove();
                     won = true;
                     celebrate(wrapper, '¡CANDADO ABIERTO!');
+                    reportGameWin('magicboxes');
                     if (window.notifyCarlos) window.notifyCarlos('🏆 Melissa ingresó el código 72495 y desbloqueó la Llave Dorada.');
 
                     const winMsg = document.createElement('div');
@@ -2210,10 +2227,12 @@ const UniverseGames = (function() {
                     emoji = '🎉👑';
                     title = '✨ ¡SUPER JACKPOT DEL DÍA 8! ✨';
                     text = jackpotPhrases[Math.floor(Math.random() * jackpotPhrases.length)];
+                    reportGameWin('slots');
                 } else if (isMatch2) {
                     emoji = '💖✨';
                     title = '🌸 ¡Hermosa Coincidencia!';
                     text = match2Phrases[Math.floor(Math.random() * match2Phrases.length)];
+                    reportGameWin('slots');
                 } else {
                     emoji = '🍀';
                     title = '💫 ¡Pensamiento para ti!';
@@ -2478,6 +2497,7 @@ const UniverseGames = (function() {
 
                     if (isGoal) {
                         goals++;
+                        reportGameWin('penalties');
                         localStorage.setItem('melisa_penalties_goals', goals.toString());
                         document.getElementById('penalties-counter').innerHTML = `🏆 Goles de amor hoy: ${goals}`;
                         stadium.style.borderColor = '#00ff88';
@@ -2700,6 +2720,7 @@ const UniverseGames = (function() {
                         localStorage.setItem('melisa_album_collected', JSON.stringify(collected));
                     }
                     stickersCount++;
+                    reportGameWin('album');
                     localStorage.setItem('melisa_album_total', stickersCount.toString());
                     const albCounter = wrapper.querySelector('#album-counter');
                     if (albCounter) albCounter.innerHTML = `✨ Monitas pegadas en tu álbum: ${stickersCount}`;
@@ -2908,6 +2929,7 @@ const UniverseGames = (function() {
 
             function triggerSuccess() {
                 correctCount++;
+                reportGameWin('worldcupteams');
                 localStorage.setItem('melisa_wct_score', correctCount.toString());
                 const wctCounter = wrapper.querySelector('#wct-counter');
                 if (wctCounter) wctCounter.innerHTML = `🏆 Aciertos Mundialistas: ${correctCount}`;
@@ -3293,6 +3315,7 @@ const UniverseGames = (function() {
                         btn.style.borderColor = '#00ff88';
                         btn.style.color = '#00ff88';
                         triviaScore++;
+                        reportGameWin('musicfestival');
                         localStorage.setItem('melisa_music_trivia_score', triviaScore.toString());
 
                         triviaPool.shift();
@@ -3895,6 +3918,7 @@ const UniverseGames = (function() {
                     if (pacKisses.length === 0) {
                         if (pacInterval) clearInterval(pacInterval);
                         tickets += 100;
+                        reportGameWin('arcade');
                         localStorage.setItem('melisa_arcade_tickets', tickets.toString());
                         updateTicketDisplay();
                         contentArea.innerHTML = `
@@ -4092,6 +4116,7 @@ const UniverseGames = (function() {
                     tetrisBoard[2].shift();
                     tickets += 100;
                     lineCleared = true;
+                    reportGameWin('arcade');
                     playArcadeTone(587.33, 'sine', 0.2);
                     setTimeout(() => playArcadeTone(880, 'sine', 0.35), 150);
                 }
@@ -4448,6 +4473,7 @@ const UniverseGames = (function() {
             isGameOver = true;
             cancelAnimationFrame(animationId);
             playTone(150, 'sawtooth', 0.4);
+            if (score >= 1) reportGameWin('flappylove');
 
             overlay.style.display = 'flex';
             overlay.innerHTML = `
@@ -4571,6 +4597,7 @@ const UniverseGames = (function() {
 
                 if (nextExpected === milestones.length) {
                     if (window.notifyCarlos) window.notifyCarlos("🎮 Melissa acaba de ganar el juego de Ordena Nuestra Historia.");
+                    reportGameWin('timeline');
                     optionsGrid.innerHTML = '';
                     setTimeout(() => celebrate(container, `¡Ordenaste toda nuestra historia con ${mistakes} error${mistakes === 1 ? '' : 'es'}!`), 400);
                 }
@@ -4728,6 +4755,7 @@ const UniverseGames = (function() {
             document.getElementById('wh-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Caza Corazones y obtuvo ${score} puntos.`);
+            if (score >= 1) reportGameWin('whackhearts');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${score >= bestScore && score > 0 ? '🏆' : '💗'}</div>
@@ -4932,6 +4960,7 @@ const UniverseGames = (function() {
             document.getElementById('sn-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Serpiente del Amor y obtuvo ${score} puntos.`);
+            if (score >= 1) reportGameWin('snakelove');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${score >= bestScore && score > 0 ? '🏆' : '💔'}</div>
@@ -5092,6 +5121,7 @@ const UniverseGames = (function() {
                 }
                 document.getElementById('sp-best').textContent = bestMoves;
                 if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa completó el rompecabezas deslizante en ${moves} movimientos.`);
+                reportGameWin('slidepuzzle');
                 setTimeout(() => celebrate(container, `¡Lo resolviste en ${moves} movimientos!`), 300);
             }
         }
@@ -5275,6 +5305,7 @@ const UniverseGames = (function() {
             document.getElementById('bl-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Encesta el Amor y encestó ${score} de ${TOTAL_ATTEMPTS}.`);
+            if (score >= 1) reportGameWin('basketlove');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${score >= bestScore && score > 0 ? '🏆' : '🏀'}</div>
@@ -5509,6 +5540,7 @@ const UniverseGames = (function() {
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Descubre Detrás del Muro y rompió ${score} ladrillos${won ? ' (¡foto completa!)' : ''}.`);
 
             if (won) {
+                reportGameWin('brickreveal');
                 setTimeout(() => celebrate(container, `¡Descubriste toda la foto rompiendo ${score} ladrillos!`), 300);
             } else {
                 overlay.innerHTML = `
@@ -5690,6 +5722,7 @@ const UniverseGames = (function() {
             document.getElementById('fd-best').textContent = bestTime + 's';
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa encontró todas las diferencias en ${seconds}s.`);
+            reportGameWin('finddifferences');
 
             setTimeout(() => celebrate(container, `¡Encontraste todo en ${seconds} segundos!`), 300);
         }
@@ -5834,6 +5867,7 @@ const UniverseGames = (function() {
             if (window.notifyCarlos) window.notifyCarlos(won ? `🎮 Melissa descifró el código del amor en ${attempt} intentos.` : `🎮 Melissa jugó Descifra el Código del Amor y no logró adivinarlo esta vez.`);
 
             if (won) {
+                reportGameWin('mastermind');
                 setTimeout(() => celebrate(container, `¡Descifraste el código en ${attempt} intento${attempt === 1 ? '' : 's'}!`), 300);
             } else {
                 const msg = document.createElement('div');
@@ -5998,6 +6032,7 @@ const UniverseGames = (function() {
             document.getElementById('lo-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Ordena las Letras y armó ${score} palabras.`);
+            if (score >= 1) reportGameWin('letterorder');
 
             targetDisplay.innerHTML = '';
             lettersRow.innerHTML = '';
@@ -6224,6 +6259,7 @@ const UniverseGames = (function() {
             document.getElementById('lm-best').textContent = bestTime + 's';
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa completó el Laberinto del Amor en ${seconds}s.`);
+            reportGameWin('lovemaze');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${seconds <= bestTime ? '🏆' : '🌀'}</div>
@@ -6408,6 +6444,7 @@ const UniverseGames = (function() {
             if (window.notifyCarlos) window.notifyCarlos(won ? `🎮 Melissa encontró las ${TARGET} rosas en ${DURATION - timeLeft}s.` : `🎮 Melissa jugó Encuentra las Rosas y encontró ${found}/${TARGET}.`);
 
             if (won) {
+                reportGameWin('rosehunt');
                 setTimeout(() => celebrate(container, `¡Encontraste las ${TARGET} rosas en ${DURATION - timeLeft} segundos!`), 300);
             } else {
                 grid.innerHTML = '';
@@ -6564,6 +6601,7 @@ const UniverseGames = (function() {
             document.getElementById('fs-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Pesca de Corazones y atrapó ${score}.`);
+            if (score >= 1) reportGameWin('fishing');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${score >= bestScore && score > 0 ? '🏆' : '🎣'}</div>
@@ -6758,6 +6796,7 @@ const UniverseGames = (function() {
             document.getElementById('rj-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Salto del Amor y obtuvo ${finalScore} puntos.`);
+            if (finalScore >= 1) reportGameWin('runnerjump');
 
             overlay.innerHTML = `
                 <div style="font-size:3rem;">${finalScore >= bestScore && finalScore > 0 ? '🏆' : '💔'}</div>
@@ -6927,6 +6966,7 @@ const UniverseGames = (function() {
             document.getElementById('db-best').textContent = bestTime + 's';
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Esquiva las Balas del Amor y sobrevivió ${seconds}s.`);
+            if (seconds >= 5) reportGameWin('dodgebullets');
 
             overlay.innerHTML = `
                 <div style="font-size:2.4rem;">${seconds >= bestTime && seconds > 0 ? '🏆' : '💔'}</div>
@@ -7079,6 +7119,7 @@ const UniverseGames = (function() {
             document.getElementById('sr-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Simple pero Rico y obtuvo ${score} puntos.`);
+            if (score >= 1) reportGameWin('simplerico');
 
             cardsRow.innerHTML = '';
             overlay.innerHTML = `
@@ -7518,6 +7559,7 @@ const UniverseGames = (function() {
             document.getElementById('rl-best').textContent = bestScore;
 
             if (window.notifyCarlos) window.notifyCarlos(`🎮 Melissa jugó Ritmo del Amor y obtuvo ${score} puntos.`);
+            if (score >= 1) reportGameWin('rhythmlove');
 
             overlay.innerHTML = `
                 <div style="font-size:2.4rem;">${score >= bestScore && score > 0 ? '🏆' : '🎵'}</div>
